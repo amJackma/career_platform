@@ -1,0 +1,41 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: career-platform-backend
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:career_platform}
+    username: ${DB_USERNAME:career_platform}
+    password: ${DB_PASSWORD:career_platform}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: ${REFERENCE_MAX_FILE_SIZE:10MB}
+      max-request-size: ${REFERENCE_MAX_FILE_SIZE:10MB}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  reference-storage:
+    path: ${REFERENCE_STORAGE_PATH:../storage/references}
+    max-file-size-bytes: ${REFERENCE_MAX_FILE_SIZE_BYTES:10485760}
+  ai:
+    provider: ${AI_PROVIDER:none}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:gpt-4.1-mini}
+    reference-analysis-model: ${AI_MODEL_REFERENCE_ANALYSIS:${AI_MODEL:gpt-4.1-mini}}
+    role-intelligence-model: ${AI_MODEL_ROLE_INTELLIGENCE:${AI_MODEL:gpt-4.1-mini}}
+    resume-generation-model: ${AI_MODEL_RESUME_GENERATION:${AI_MODEL:gpt-4.1-mini}}
+    connect-timeout-ms: ${AI_CONNECT_TIMEOUT_MS:10000}
+    request-timeout-ms: ${AI_REQUEST_TIMEOUT_MS:60000}

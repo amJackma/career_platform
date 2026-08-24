@@ -1,0 +1,31 @@
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/dev-server-*.log
+frontend/tsconfig.tsbuildinfo
+
+# Java / Maven
+backend/target/
+
+# Local environment
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Local uploaded/generated files
+storage/
+
+# Logs
+*.log
